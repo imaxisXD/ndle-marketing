@@ -1,11 +1,273 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+).slice(0, 3);
+
+const features = [
+  {
+    icon: '⚡',
+    title: 'Lightning Fast',
+    description: 'Sub-millisecond redirects powered by edge computing and Redis.',
+    highlight: true
+  },
+  {
+    icon: '📊',
+    title: 'Real-Time Analytics',
+    description: 'See clicks, locations, and devices as they happen with DuckDB WASM.'
+  },
+  {
+    icon: '🔗',
+    title: 'Custom Domains',
+    description: 'Use your own brand with custom short domains.'
+  },
+  {
+    icon: '🛡️',
+    title: 'Link Monitoring',
+    description: 'Automatic scanning keeps your links safe and working.'
+  },
+  {
+    icon: '🎯',
+    title: 'UTM Builder',
+    description: 'Build and track campaigns with our integrated UTM tools.'
+  },
+  {
+    icon: '🔒',
+    title: 'Secure by Default',
+    description: 'Safe browsing checks and blacklist protection built-in.'
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="ndle - Short. Sharp. Smarter.">
+  <Header />
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <!-- Layered Background -->
+      <div class="absolute inset-0 bg-home"></div>
+      <div class="absolute inset-0 grid-lines opacity-40"></div>
+      <div class="absolute inset-0 noise-overlay"></div>
+      
+      <!-- Gradient Orbs -->
+      <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/30 rounded-full blur-[150px] animate-float"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent/20 rounded-full blur-[120px] animate-float" style="animation-delay: -3s;"></div>
+      
+      <!-- Decorative Elements -->
+      <div class="absolute top-20 left-10 w-24 h-24 border-2 border-border rounded-full animate-fade-in delay-500"></div>
+      <div class="absolute bottom-32 right-20 w-16 h-16 bg-accent/20 rotate-45 animate-fade-in delay-600"></div>
+      <div class="absolute top-40 right-32 text-8xl opacity-10 animate-float" style="animation-delay: -2s;">↗</div>
+      
+      <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+        <!-- Badge -->
+        <div class="badge-accent mb-8 animate-fade-up">
+          <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+          Now with real-time analytics
+        </div>
+        
+        <!-- Headline -->
+        <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold mb-8 leading-[0.9] tracking-tight animate-fade-up delay-100">
+          <span class="block">Short.</span>
+          <span class="block">Sharp.</span>
+          <span class="block relative inline-block">
+            <span class="relative z-10">Smarter.</span>
+            <span class="absolute bottom-2 md:bottom-4 left-0 right-0 h-4 md:h-6 bg-accent/60 -z-0 rounded-sm -rotate-1"></span>
+          </span>
+        </h1>
+        
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-muted-foreground mb-12 max-w-xl mx-auto animate-fade-up delay-200">
+          The intelligent URL shortener with real-time analytics, custom domains, and link monitoring. 
+          <span class="text-foreground font-medium">Built for developers.</span>
+        </p>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up delay-300">
+          <a href="https://ndle.app" class="btn-primary text-lg px-10 py-4 animate-pulse-glow" target="_blank" rel="noopener noreferrer">
+            Start Shortening
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="/blog" class="btn-secondary text-lg px-10 py-4">
+            Read the Blog
+          </a>
+        </div>
+        
+        <!-- Stats -->
+        <div class="mt-20 flex items-center justify-center gap-8 md:gap-16 text-center animate-fade-up delay-400">
+          <div class="group">
+            <p class="text-4xl md:text-5xl font-display font-bold transition-transform group-hover:scale-110">10M+</p>
+            <p class="text-sm text-muted-foreground mt-1">Links Shortened</p>
+          </div>
+          <div class="w-px h-16 bg-border"></div>
+          <div class="group">
+            <p class="text-4xl md:text-5xl font-display font-bold transition-transform group-hover:scale-110">&lt;10<span class="text-accent">ms</span></p>
+            <p class="text-sm text-muted-foreground mt-1">Redirect Latency</p>
+          </div>
+          <div class="w-px h-16 bg-border"></div>
+          <div class="group">
+            <p class="text-4xl md:text-5xl font-display font-bold transition-transform group-hover:scale-110">99.9<span class="text-accent">%</span></p>
+            <p class="text-sm text-muted-foreground mt-1">Uptime</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <svg class="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- App Preview Section -->
+    <section class="relative py-16 md:py-24 bg-gradient-to-b from-home to-card overflow-hidden">
+      <!-- Diagonal stripe pattern background -->
+      <div class="absolute inset-0 opacity-5" style="background-image: url('/pattern-dashed.svg'); background-size: 64px;"></div>
+      
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="relative">
+          <!-- App screenshot with floating effect -->
+          <div class="relative mx-auto max-w-5xl">
+            <div class="absolute inset-0 bg-accent/20 rounded-2xl blur-3xl transform translate-y-8"></div>
+            <img 
+              src="/app-preview.webp" 
+              alt="ndle app interface showing URL shortener with analytics dashboard"
+              width="1200"
+              height="630"
+              class="relative rounded-xl shadow-2xl border border-border/50"
+              loading="eager"
+            />
+          </div>
+          
+          <!-- Feature callouts -->
+          <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4">
+              <p class="text-2xl font-display font-bold">Custom Slugs</p>
+              <p class="text-sm text-muted-foreground mt-1">Readable or random</p>
+            </div>
+            <div class="p-4">
+              <p class="text-2xl font-display font-bold">Live Analytics</p>
+              <p class="text-sm text-muted-foreground mt-1">Real-time tracking</p>
+            </div>
+            <div class="p-4">
+              <p class="text-2xl font-display font-bold">UTM Builder</p>
+              <p class="text-sm text-muted-foreground mt-1">Campaign tracking</p>
+            </div>
+            <div class="p-4">
+              <p class="text-2xl font-display font-bold">QR Codes</p>
+              <p class="text-sm text-muted-foreground mt-1">Instant generation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-32 bg-card relative overflow-hidden">
+      <!-- Background texture -->
+      <div class="absolute inset-0 dot-pattern opacity-30"></div>
+      
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-20">
+          <span class="text-sm text-muted-foreground tracking-widest uppercase mb-4 block">Features</span>
+          <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">Everything you need</h2>
+          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Powerful features to manage and track your links. No bloat, just tools that work.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map((feature, i) => (
+            <div class={`feature-card ${feature.highlight ? 'md:col-span-2 lg:col-span-1' : ''}`} style={`animation-delay: ${i * 100}ms`}>
+              <span class="text-4xl mb-4 block">{feature.icon}</span>
+              <h3 class="font-display text-xl font-semibold mb-2">
+                {feature.title}
+              </h3>
+              <p class="text-muted-foreground">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Preview Section -->
+    <section class="py-32 relative">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6">
+          <div>
+            <span class="text-sm text-muted-foreground tracking-widest uppercase mb-4 block">Blog</span>
+            <h2 class="font-display text-4xl md:text-5xl font-bold">From the Blog</h2>
+          </div>
+          <a href="/blog" class="btn-secondary group">
+            View All Posts
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {posts.map((post, i) => (
+            <a href={`/blog/${post.slug}`} class="group block blog-card">
+              <article class="h-full p-8 bg-card rounded-2xl border border-border transition-all duration-300 hover:shadow-xl">
+                <time class="text-sm text-muted-foreground font-mono">
+                  {post.data.publishDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </time>
+                <h3 class="font-display text-xl font-semibold mt-3 mb-4 group-hover:text-accent-foreground transition-colors">
+                  {post.data.title}
+                </h3>
+                <p class="text-muted-foreground line-clamp-3">
+                  {post.data.description}
+                </p>
+                <div class="mt-6 flex items-center text-sm font-medium group-hover:text-accent-foreground transition-colors">
+                  Read more
+                  <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+              </article>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 bg-primary text-primary-foreground relative overflow-hidden">
+      <!-- Decorative shapes -->
+      <div class="absolute top-10 left-10 w-32 h-32 border border-primary-foreground/20 rounded-full"></div>
+      <div class="absolute bottom-10 right-10 w-48 h-48 border border-primary-foreground/10 rounded-full"></div>
+      <div class="absolute top-1/2 left-1/4 w-4 h-4 bg-accent rotate-45"></div>
+      
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <h2 class="font-display text-4xl md:text-6xl font-bold mb-8">
+          Ready to shorten<br />smarter?
+        </h2>
+        <p class="text-xl opacity-70 mb-12 max-w-xl mx-auto">
+          Join thousands of developers using ndle for their link management.
+        </p>
+        <a href="https://ndle.app" class="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-semibold rounded-xl text-lg hover:scale-105 transition-transform shadow-2xl" target="_blank" rel="noopener noreferrer">
+          Get Started for Free
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
 </Layout>
+
+<style>
+  .font-display {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+</style>

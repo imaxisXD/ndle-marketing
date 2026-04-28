@@ -1,0 +1,88 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  product: [
+    { href: 'https://ndle.app', label: 'Dashboard' },
+    { href: '/blog', label: 'Blog' },
+  ],
+  resources: [
+    { href: '/blog/link-analytics-guide', label: 'Analytics Guide' },
+    { href: '/blog/custom-domains', label: 'Custom Domains' },
+  ],
+  company: [
+    { href: 'https://twitter.com/abhishk_084', label: 'Twitter' },
+    { href: 'https://github.com', label: 'GitHub' },
+  ],
+};
+---
+
+<footer class="bg-card border-t border-border">
+  <div class="max-w-6xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <a href="/" class="flex items-center gap-2 font-bold text-xl mb-4">
+          <span class="bg-accent px-2 py-1 rounded-md text-accent-foreground">n</span>
+          <span>ndle</span>
+        </a>
+        <p class="text-muted-foreground text-sm">
+          Short. Sharp. Smarter.
+        </p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h4 class="font-semibold mb-4">Product</h4>
+        <ul class="space-y-2">
+          {footerLinks.product.map((link) => (
+            <li>
+              <a href={link.href} class="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <h4 class="font-semibold mb-4">Resources</h4>
+        <ul class="space-y-2">
+          {footerLinks.resources.map((link) => (
+            <li>
+              <a href={link.href} class="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="font-semibold mb-4">Connect</h4>
+        <ul class="space-y-2">
+          {footerLinks.company.map((link) => (
+            <li>
+              <a href={link.href} class="text-muted-foreground hover:text-foreground transition-colors text-sm" target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-muted-foreground text-sm">
+        © {currentYear} ndle. All rights reserved.
+      </p>
+      <div class="flex items-center gap-6 text-sm text-muted-foreground">
+        <a href="/privacy" class="hover:text-foreground transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-foreground transition-colors">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

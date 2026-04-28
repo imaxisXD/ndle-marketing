@@ -1,0 +1,115 @@
+---
+title: "Understanding Link Analytics"
+description: "A deep dive into ndle's analytics engine and how to get the most out of your link data."
+publishDate: 2026-01-20
+author: "ndle"
+tags: ["tutorial", "analytics"]
+---
+
+Understanding how your links perform is crucial for any marketing or growth strategy. In this guide, we'll explore ndle's analytics capabilities and share tips for getting actionable insights.
+
+## What We Track
+
+Every time someone clicks one of your ndle links, we capture click event data:
+
+| Metric | Description |
+|--------|-------------|
+| **Timestamp** | Exact time of the click (`occurredAt`) |
+| **Referrer** | Where the click came from |
+| **Device Type** | Mobile, tablet, or desktop |
+| **Browser** | Chrome, Safari, Firefox, etc. |
+| **Operating System** | Windows, macOS, iOS, Android, Linux |
+| **Country** | Geo-location of the click |
+| **City** | City-level precision when available |
+
+This data is stored as `clickEvents` in our database and available for real-time querying.
+
+## Hot + Cold Data Architecture
+
+ndle uses a "Hot + Cold" data architecture optimized for both speed and cost:
+
+### Hot Data (Real-time)
+
+Recent click events are stored in Convex for immediate access. When you open the dashboard, you'll see these events updating in real-time through our reactive queries.
+
+### Cold Data (Historical)
+
+Older data is automatically archived to **Parquet files** stored on R2 storage. Parquet is a columnar format that's extremely efficient for analytics queries.
+
+### In-Browser SQL with DuckDB
+
+Here's what makes ndle unique — we run **DuckDB WASM** directly in your browser. This means:
+
+- Queries run on your machine, not our servers
+- Real-time SQL power on both hot and cold data
+- No analytics server bottleneck
+
+When you view analytics, DuckDB loads the Parquet files and merges them with hot data:
+
+```sql
+SELECT 
+  DATE_TRUNC('hour', occurredAt) as hour,
+  COUNT(*) as clicks
+FROM clickEvents
+GROUP BY 1
+ORDER BY 1 DESC
+```
+
+## UTM Parameter Tracking
+
+ndle fully supports UTM parameters on your links. When creating a link, you can set:
+
+- `utmSource` — The platform (twitter, newsletter, etc.)
+- `utmMedium` — The type (social, email, cpc)
+- `utmCampaign` — Your campaign name
+- `utmTerm` — Paid keyword (optional)
+- `utmContent` — Content variation (optional)
+
+### Built-in UTM Builder
+
+The dashboard includes a UTM builder component (`OptionUTMBuilder`) with preset options for common sources and mediums. You can also save UTM templates for reuse — these are stored per-user and track usage count.
+
+## Available Charts
+
+The analytics dashboard includes these visualization components:
+
+- **Clicks Timeline** — Clicks over time with trend lines
+- **Country Chart** — Geographic distribution with world map
+- **Device/OS Chart** — Device type and operating system breakdown
+- **Browser Chart** — Browser distribution
+- **Referrer Chart** — Traffic sources
+- **Hourly Activity** — Click patterns by hour of day
+- **Live Events** — Real-time click feed
+- **Top Links** — Your best performing links
+
+## Filtering Your Data
+
+In the analytics dashboard, you can filter by:
+
+- **Date range** — Custom time periods
+- **Link slug** — Specific short URLs
+- **Referrer** — Traffic source
+- **Country** — Geographic location
+- **Device type** — Mobile, desktop, tablet
+
+All filtering happens in your browser via DuckDB queries, so it's instant.
+
+## Organizing with Collections
+
+Group related links into Collections for easier analysis:
+
+- Create named collections with optional descriptions
+- Add custom colors for visual organization
+- Track aggregate click counts across all links in a collection
+- Collections can be shared with an expiring share link
+
+## Best Practices
+
+1. **Use UTM templates** — Create reusable templates for consistent tracking
+2. **Organize by collection** — Group campaign links together
+3. **Check the live feed** — Monitor real-time activity during launches
+4. **Use descriptive slugs** — `/product-launch-jan` is better than `/xyz123`
+
+---
+
+*Questions about analytics? Reach out on [Twitter](https://twitter.com/abhishk_084).*

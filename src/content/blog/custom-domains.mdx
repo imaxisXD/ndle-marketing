@@ -1,0 +1,117 @@
+---
+title: "Setting Up Custom Domains"
+description: "Learn how to connect your own branded domain to ndle for professional, memorable short links."
+publishDate: 2026-01-15
+author: "ndle"
+tags: ["tutorial", "domains"]
+---
+
+Your links are an extension of your brand. With ndle's custom domains feature, you can replace `ndle.im/abc123` with something like `go.yourbrand.com/product` — professional, memorable, and 100% yours.
+
+## Requirements
+
+Custom domains are available on the **Pro plan** (up to 3 domains).
+
+## Why Use a Custom Domain?
+
+| Benefit | Description |
+|---------|-------------|
+| **Brand Recognition** | Your domain, your brand |
+| **Higher CTR** | Branded links get more clicks |
+| **Trust** | Users recognize and trust your domain |
+| **Consistency** | Same domain across all channels |
+
+## Choosing Your Domain
+
+Before setup, here are tips for picking a good short domain:
+
+### Good Examples
+- `go.yourbrand.com`
+- `link.yourbrand.com`
+- `yourbrand.link`
+- A separate short domain like `ybrnd.co`
+
+### What to Avoid
+- Long domains (defeats the purpose!)
+- Complex or hard-to-spell names
+- Domains similar to spam TLDs
+
+## Setup Guide
+
+### Step 1: Add Your Domain in ndle
+
+1. Open the ndle dashboard
+2. Navigate to **Settings → Domains**
+3. Click **Add Custom Domain**
+4. Enter your domain (e.g., `go.yourbrand.com`)
+
+ndle will automatically register your domain with Cloudflare for Platforms and begin the SSL provisioning process.
+
+### Step 2: Configure DNS
+
+You'll need to create a CNAME record pointing your subdomain to ndle's servers.
+
+**For subdomains (recommended):**
+
+```
+Type: CNAME
+Name: go (or your subdomain)
+Value: ndle.im
+TTL: Auto
+```
+
+### Step 3: Wait for SSL Provisioning
+
+After adding the DNS record:
+
+1. Click **Verify Domain** in ndle
+2. ndle checks your Cloudflare hostname status
+3. SSL certificate is automatically provisioned (HTTP validation)
+4. Status changes from "pending" → "active"
+
+This usually takes a few minutes, but DNS propagation can take up to 48 hours in some cases.
+
+## Domain Statuses
+
+| Status | Meaning |
+|--------|---------|
+| **pending** | Domain registered, waiting for SSL validation |
+| **active** | SSL issued, domain is ready to use |
+| **failed** | Verification failed (check DNS records) |
+
+## Using Your Custom Domain
+
+Once your domain is active, select it when creating new links:
+
+1. Open the URL shortener
+2. Click the domain selector dropdown
+3. Choose your custom domain
+4. Create your link
+
+The link will be created using your branded domain.
+
+## Troubleshooting
+
+### Domain Stuck in "Pending"?
+
+- Verify your CNAME record is correctly configured
+- Use a DNS lookup tool: `dig go.yourbrand.com CNAME`
+- Wait up to 48 hours for DNS propagation
+- Click "Verify" again to trigger a status check
+
+### Domain Shows "Failed"?
+
+- Double-check DNS records for typos
+- Ensure no conflicting A records exist
+- Remove and re-add the domain if needed
+
+## Limits
+
+| Plan | Custom Domains |
+|------|----------------|
+| Free | 0 |
+| Pro | 3 |
+
+---
+
+*Need help with domain setup? Reach out on [Twitter](https://twitter.com/abhishk_084).*

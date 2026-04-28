@@ -1,0 +1,249 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+// Get unique tags from all posts
+const allTags = [...new Set(posts.flatMap(post => post.data.tags || []))];
+
+// Visual placeholders for posts without images
+const placeholderColors = [
+  'bg-gradient-to-br from-amber-100 to-orange-200',
+  'bg-gradient-to-br from-sky-100 to-blue-200',
+  'bg-gradient-to-br from-emerald-100 to-teal-200',
+];
+---
+
+<Layout title="Blog | ndle" description="Tips, tutorials, and updates from the ndle team.">
+  <Header />
+  
+  <main class="min-h-screen bg-white relative overflow-hidden" id="main-content">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#posts-list" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+      Skip to posts
+    </a>
+    
+    <!-- Subtle atmospheric gradient in corner (decorative) -->
+    <div class="absolute top-0 right-0 w-[800px] h-[600px] bg-gradient-to-bl from-violet-100/50 via-blue-50/30 to-transparent pointer-events-none" aria-hidden="true"></div>
+    
+    <!-- Dotted grid texture overlay (decorative) -->
+    <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px); background-size: 24px 24px; opacity: 0.4;" aria-hidden="true"></div>
+    
+    <!-- Hero Section -->
+    <section class="relative py-16 md:py-24" aria-labelledby="blog-heading">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-8 items-end">
+          <h1 id="blog-heading" class="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight" style="text-wrap: balance;">
+            Everything you need,<br/>
+            <span class="text-muted-foreground">in one place.</span>
+          </h1>
+          <p class="text-muted-foreground text-lg leading-relaxed max-w-md">
+            Dive into ndle's library of guides, tutorials, and insights — organized for clarity, built to help you manage links faster.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="max-w-6xl mx-auto px-6 pb-24" aria-label="Blog posts and filters">
+      <div class="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-16">
+        
+        <!-- Left Sidebar - Navigation -->
+        <aside class="hidden lg:block" aria-label="Blog filters">
+          <nav class="sticky top-24 space-y-8">
+            <!-- Search -->
+            <div class="relative">
+              <label for="blog-search" class="sr-only">Search articles</label>
+              <svg class="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input 
+                id="blog-search"
+                type="search" 
+                name="search"
+                placeholder="Search…" 
+                autocomplete="off"
+                class="w-full pl-7 pr-4 py-2 bg-transparent border-b border-border text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-colors placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <!-- Filters - Accordion Style -->
+            <div class="space-y-1">
+              <details open class="group">
+                <summary class="flex items-center justify-between py-3 cursor-pointer text-sm font-medium hover:text-accent-foreground transition-colors border-b border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm">
+                  <span>Type</span>
+                  <svg class="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <ul class="py-3 space-y-2 text-sm" role="list">
+                  <li>
+                    <a href="/blog" class="text-foreground font-medium flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-current="page">
+                      <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                      All <span class="text-muted-foreground ml-auto">{posts.length}</span>
+                    </a>
+                  </li>
+                  {allTags.map(tag => (
+                    <li>
+                      <a href={`/blog?tag=${tag}`} class="text-muted-foreground hover:text-foreground transition-colors capitalize focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                        {tag}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+
+              <details class="group">
+                <summary class="flex items-center justify-between py-3 cursor-pointer text-sm font-medium hover:text-accent-foreground transition-colors border-b border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm">
+                  <span>Topic</span>
+                  <svg class="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <ul class="py-3 space-y-2 text-sm" role="list">
+                  <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Analytics</a></li>
+                  <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Custom Domains</a></li>
+                  <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Getting Started</a></li>
+                </ul>
+              </details>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- Posts List -->
+        <div id="posts-list" class="space-y-0 divide-y divide-border" role="feed" aria-label="Blog posts">
+          {posts.map((post, i) => (
+            <a href={`/blog/${post.slug}`} class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 rounded-lg">
+              <article class="grid grid-cols-1 md:grid-cols-[1fr_280px] gap-8 py-12 relative pl-0 md:pl-4 border-l-2 border-transparent group-hover:border-accent transition-colors">
+                <!-- Content -->
+                <div class="flex flex-col justify-between">
+                  <div>
+                    <span class="text-[11px] text-muted-foreground uppercase tracking-widest font-semibold">
+                      {post.data.tags?.[0] || 'Article'}
+                    </span>
+                    <h2 class="font-display text-xl md:text-2xl font-bold mt-2 mb-2 group-hover:text-accent-foreground transition-colors leading-snug" style="text-wrap: balance;">
+                      {post.data.title}
+                    </h2>
+                    <p class="text-muted-foreground leading-relaxed line-clamp-2">
+                      {post.data.description}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Visual -->
+                <div class="order-first md:order-last">
+                  <div class={`aspect-[16/10] rounded-lg ${placeholderColors[i % placeholderColors.length]} relative overflow-hidden shadow-sm group-hover:shadow-md group-hover:scale-[1.02] transition-all duration-300`}>
+                    {post.data.image ? (
+                      <img 
+                        src={post.data.image} 
+                        alt=""
+                        width="280"
+                        height="175"
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        class="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                        <!-- Professional placeholder with abstract shapes -->
+                        <div class="relative w-full h-full">
+                          <div class="absolute top-4 right-4 w-12 h-12 rounded-lg bg-white/40 backdrop-blur-sm"></div>
+                          <div class="absolute bottom-6 left-6 right-6 h-3 rounded-full bg-white/30"></div>
+                          <div class="absolute bottom-12 left-6 w-2/3 h-2 rounded-full bg-white/20"></div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </a>
+          ))}
+
+          {posts.length === 0 && (
+            <div class="text-center py-32" role="status">
+              <p class="text-muted-foreground text-lg">No posts yet. Check back soon!</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Section -->
+    <section class="relative overflow-hidden pb-24" aria-label="Call to action">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2">
+        <!-- Left CTA - Dark -->
+        <div class="relative p-12 md:p-16 bg-primary text-primary-foreground">
+          <!-- Subtle grid pattern (decorative) -->
+          <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 40px 40px;" aria-hidden="true"></div>
+          
+          <div class="relative z-10">
+            <h2 class="font-display text-2xl md:text-3xl font-bold mb-4" style="text-wrap: balance;">Book a demo</h2>
+            <p class="opacity-70 mb-8 max-w-xs leading-relaxed">See how ndle can streamline your link management workflow.</p>
+            <a 
+              href="https://ndle.app" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            >
+              Get Started
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right CTA - Light with gradient -->
+        <div class="relative p-12 md:p-16 bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
+          <div class="relative z-10">
+            <h2 class="font-display text-2xl md:text-3xl font-bold mb-4" style="text-wrap: balance;">Found something useful?</h2>
+            <p class="text-muted-foreground mb-8 max-w-xs leading-relaxed">Stay updated with the latest tips and product updates.</p>
+            <a 
+              href="https://twitter.com/abhishk_084" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-white text-foreground font-semibold rounded-lg border border-border hover:bg-secondary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Let us know
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .font-display {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+  
+  /* Screen reader only class */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  
+  .sr-only.focus\:not-sr-only:focus {
+    position: absolute;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+</style>
